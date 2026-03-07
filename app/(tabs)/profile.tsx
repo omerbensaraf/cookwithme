@@ -19,8 +19,13 @@ const { width } = Dimensions.get('window');
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { currentUser, sessions, notifications, followingIds } = useAppStore();
+  const { currentUser, sessions, notifications, followingIds, signOut } = useAppStore();
   const unreadCount = notifications.filter((n) => !n.isRead).length;
+
+  const handleSignOut = () => {
+    signOut();
+    router.replace('/(auth)/sign-in');
+  };
 
   if (!currentUser) return null;
 
@@ -78,6 +83,19 @@ export default function ProfileScreen() {
               }}
             >
               <Text style={{ fontSize: 20 }}>⚙️</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={handleSignOut}
+              style={{
+                width: 42,
+                height: 42,
+                borderRadius: 21,
+                backgroundColor: Colors.surface,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Text style={{ fontSize: 20 }}>🚪</Text>
             </TouchableOpacity>
           </View>
 

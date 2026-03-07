@@ -112,6 +112,38 @@ export interface CountryInfo {
   cuisine: string;
 }
 
+export interface ChallengeGalleryItem {
+  id: string;
+  title: string;
+  note: string;
+  image: string;
+}
+
+export interface ChallengeOutcomeTag {
+  label: string;
+  type: 'occasion' | 'style' | 'cuisine' | 'difficulty' | 'diet';
+}
+
+export interface WeeklyChallenge {
+  week: number;
+  country: string;
+  flag: string;
+  dish: string;
+  description: string;
+  participants: number;
+  endDate: Date;
+  timeToMakeMinutes: number;
+  difficulty: SkillLevel;
+  servings: string;
+  story: string;
+  instructions: string[];
+  motivation: string[];
+  submissionChecklist: string[];
+  judgingCriteria: string[];
+  tags: ChallengeOutcomeTag[];
+  gallery: ChallengeGalleryItem[];
+}
+
 export interface CuisineDish {
   id: string;
   cuisineCode: string;

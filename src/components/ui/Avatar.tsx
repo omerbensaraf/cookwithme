@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
 import { Colors, Radius } from '../../constants/theme';
@@ -20,6 +20,8 @@ export const Avatar: React.FC<AvatarProps> = ({
   isVerified = false,
   style,
 }) => {
+  const [imgError, setImgError] = useState(false);
+
   const initials = name
     .split(' ')
     .map((n) => n[0])
@@ -27,9 +29,11 @@ export const Avatar: React.FC<AvatarProps> = ({
     .join('')
     .toUpperCase();
 
+  const showImage = uri && !imgError;
+
   return (
     <View style={[{ width: size, height: size }, style]}>
-      {uri ? (
+      {showImage ? (
         <Image
           source={{ uri }}
           style={{
@@ -40,6 +44,7 @@ export const Avatar: React.FC<AvatarProps> = ({
           }}
           contentFit="cover"
           transition={300}
+          onError={() => setImgError(true)}
         />
       ) : (
         <View

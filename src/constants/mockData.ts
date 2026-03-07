@@ -1,4 +1,4 @@
-import { Session, Recipe, User, CountryInfo } from '../types';
+import { Session, Recipe, User, CountryInfo, WeeklyChallenge } from '../types';
 
 export const COUNTRIES: CountryInfo[] = [
   { code: 'JP', name: 'Japan', flag: '🇯🇵', cuisine: 'Japanese' },
@@ -133,7 +133,7 @@ export const MOCK_SESSIONS: Session[] = [
     host: MOCK_HOSTS[2],
     title: 'Authentic Chicken Biryani from scratch',
     description: 'Join Priya for a 2-hour deep-dive into the art of Hyderabadi Biryani. We\'ll source spices, layer rice, and slow-cook the perfect dum biryani your family will talk about forever.',
-    coverImage: 'https://images.unsplash.com/photo-1563379091339-03246963d53a?w=800&h=500&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&h=500&fit=crop',
     dishName: 'Chicken Biryani',
     cultureOrigin: 'IN',
     cultureFlag: '🇮🇳',
@@ -196,7 +196,7 @@ export const MOCK_SESSIONS: Session[] = [
     host: MOCK_HOSTS[1],
     title: 'Oaxacan Black Mole — Family Secret',
     description: 'Rosa\'s grandmother\'s black mole recipe, passed down 4 generations. 28 ingredients, 1 iconic sauce. This session will change how you think about Mexican food.',
-    coverImage: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&h=500&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&h=500&fit=crop',
     dishName: 'Mole Negro',
     cultureOrigin: 'MX',
     cultureFlag: '🇲🇽',
@@ -226,7 +226,7 @@ export const MOCK_SESSIONS: Session[] = [
     host: MOCK_HOSTS[3],
     title: 'Lebanese Mezze Party — 8 Dishes',
     description: 'Learn to make a complete Lebanese mezze spread: hummus, tabbouleh, fattoush, kibbeh, and 4 more. Perfect for entertaining. Nour makes it easy and fun.',
-    coverImage: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=800&h=500&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1544510808-91bc1b7e6ddd?w=800&h=500&fit=crop',
     dishName: 'Lebanese Mezze',
     cultureOrigin: 'LB',
     cultureFlag: '🇱🇧',
@@ -285,7 +285,7 @@ export const MOCK_SESSIONS: Session[] = [
     host: MOCK_HOSTS[5],
     title: 'Fresh Pasta from Scratch — Sicilian Way',
     description: 'Sofia teaches you to make fresh fettuccine and a rustic arrabbiata from her Palermo kitchen. No machine needed — just hands, love, and flour.',
-    coverImage: 'https://images.unsplash.com/photo-1551183053-bf91798d765c?w=800&h=500&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&h=500&fit=crop',
     dishName: 'Sicilian Fettuccine',
     cultureOrigin: 'IT',
     cultureFlag: '🇮🇹',
@@ -321,7 +321,7 @@ export const MOCK_RECIPES: Recipe[] = [
     name: 'Hyderabadi Chicken Biryani',
     description: 'The crown jewel of Mughal cuisine, perfected over 500 years in the kitchens of the Nizams of Hyderabad.',
     story: 'Biryani arrived in India through Persian traders and was elevated to an art form by the Nizams of Hyderabad. The word "biryani" comes from the Persian "birian" — fried before cooking. Each family in Hyderabad guards its spice blend like a family secret.',
-    coverImage: 'https://images.unsplash.com/photo-1563379091339-03246963d53a?w=800&h=600&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&h=600&fit=crop',
     cultureOrigin: 'IN',
     cultureFlag: '🇮🇳',
     tags: ['Rice', 'Spiced', 'Halal', 'Gluten-Free'],
@@ -379,7 +379,7 @@ export const MOCK_RECIPES: Recipe[] = [
     name: 'Oaxacan Mole Negro',
     description: 'The most complex and revered sauce in Mexican cuisine — 28 ingredients, 5 types of chili, and generations of love.',
     story: 'Mole Negro is Oaxaca\'s soul. It traces back to pre-Columbian times when chili sauces were offerings to the gods. The addition of chocolate came after the Aztec Empire, creating a sauce that is simultaneously ancient and colonial, bitter and sweet, simple and impossibly complex.',
-    coverImage: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&h=600&fit=crop',
+    coverImage: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&h=600&fit=crop',
     cultureOrigin: 'MX',
     cultureFlag: '🇲🇽',
     tags: ['Sauce', 'Traditional', 'Vegan-friendly', 'Gluten-Free'],
@@ -482,19 +482,83 @@ export const MOCK_RECIPES: Recipe[] = [
 ];
 
 export const TRENDING_DISHES = [
-  { name: 'Birria Tacos', country: '🇲🇽', trend: '+340%', image: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=200&h=200&fit=crop' },
-  { name: 'Butter Chicken', country: '🇮🇳', trend: '+220%', image: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=200&h=200&fit=crop' },
-  { name: 'Shakshuka', country: '🇱🇧', trend: '+180%', image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=200&h=200&fit=crop' },
-  { name: 'Pad Thai', country: '🇹🇭', trend: '+150%', image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?w=200&h=200&fit=crop' },
-  { name: 'Injera', country: '🇪🇹', trend: '+130%', image: 'https://images.unsplash.com/photo-1512058454905-6b841e7ad132?w=200&h=200&fit=crop' },
+  { name: 'Birria Tacos', country: '🇲🇽', trend: '+340%', image: 'https://images.unsplash.com/photo-1624300629298-e9dbaf3a3f3e?w=200&h=200&fit=crop' },
+  { name: 'Butter Chicken', country: '🇮🇳', trend: '+220%', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop' },
+  { name: 'Shakshuka', country: '🇱🇧', trend: '+180%', image: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=200&h=200&fit=crop' },
+  { name: 'Pad Thai', country: '🇹🇭', trend: '+150%', image: 'https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=200&h=200&fit=crop' },
+  { name: 'Injera', country: '🇪🇹', trend: '+130%', image: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=200&h=200&fit=crop' },
 ];
 
-export const WEEKLY_CHALLENGE = {
+export const WEEKLY_CHALLENGE: WeeklyChallenge = {
   week: 12,
   country: 'Peru',
   flag: '🇵🇪',
   dish: 'Ceviche',
-  description: 'This week\'s Cook The World Challenge: prepare Peruvian Ceviche and share your creation!',
+  description: 'This week\'s Cook The World Challenge: prepare Peruvian Ceviche and share your creation.',
   participants: 1847,
   endDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
+  timeToMakeMinutes: 35,
+  difficulty: 'beginner',
+  servings: '2-4',
+  story:
+    'Ceviche is one of Peru\'s most iconic dishes, with roots that predate modern refrigeration. Coastal communities used fresh fish, local aji peppers, and citrus-like fruits long before limes became the norm. Today, ceviche is both everyday comfort and national pride, often shared at lunch with friends and family.',
+  instructions: [
+    'Choose the freshest white fish you can find and cut it into clean, even cubes.',
+    'Marinate briefly with lime juice, sea salt, red onion, and aji or chili. Do not over-marinate.',
+    'Balance acidity with texture: add cilantro, sweet potato, and toasted corn if available.',
+    'Plate and post one hero photo plus one process photo to the challenge gallery.',
+    'Share a short note about your flavor choices and how you personalized the dish.',
+  ],
+  motivation: [
+    'Perfect for a romantic dinner starter',
+    'Ideal for holiday and summer gatherings',
+    'Impressive result in under 40 minutes',
+    'Fresh, colorful plate that photographs beautifully',
+  ],
+  submissionChecklist: [
+    'One plated photo in natural light',
+    'One behind-the-scenes prep photo',
+    'Caption with your citrus/chili ratio',
+    'Tag at least 3 dish attributes',
+  ],
+  judgingCriteria: [
+    'Freshness and knife skills',
+    'Flavor balance: acid, heat, salt, sweetness',
+    'Plating and color harmony',
+    'Storytelling in your caption',
+  ],
+  tags: [
+    { label: 'Romantic', type: 'occasion' },
+    { label: 'Holiday', type: 'occasion' },
+    { label: 'Easy', type: 'difficulty' },
+    { label: 'Peruvian', type: 'cuisine' },
+    { label: 'Italian-friendly plating style', type: 'style' },
+    { label: 'Gluten-Free', type: 'diet' },
+  ],
+  gallery: [
+    {
+      id: 'ceviche-1',
+      title: 'Classic Lime Ceviche',
+      note: 'Traditional plating with red onion, cilantro, and cancha.',
+      image: 'https://images.unsplash.com/photo-1626203058130-7f2cf6f0f5e0?w=900&h=700&fit=crop',
+    },
+    {
+      id: 'ceviche-2',
+      title: 'Date Night Ceviche Bowl',
+      note: 'Softer heat, avocado slices, and elegant garnish for two.',
+      image: 'https://images.unsplash.com/photo-1618732935020-8f8c0d9f19fb?w=900&h=700&fit=crop',
+    },
+    {
+      id: 'ceviche-3',
+      title: 'Holiday Sharing Platter',
+      note: 'Large family-style platter with sweet potato and toasted corn.',
+      image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=900&h=700&fit=crop',
+    },
+    {
+      id: 'ceviche-4',
+      title: 'Fusion Citrus Twist',
+      note: 'Orange-lime blend and herb oil for a brighter modern finish.',
+      image: 'https://images.unsplash.com/photo-1604908176997-4316f7d7e2da?w=900&h=700&fit=crop',
+    },
+  ],
 };

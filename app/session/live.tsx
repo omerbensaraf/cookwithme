@@ -108,7 +108,32 @@ export default function LiveSessionScreen() {
           style={{ position: 'absolute', inset: 0 }}
         />
 
-        {/* Simulated video placeholder */}
+        {/*
+         * ─── AGORA VIDEO INTEGRATION ───────────────────────────────────────────────
+         * To enable real live video:
+         *
+         *  1. Run: npx expo install react-native-agora
+         *  2. Get a token: const { token, uid, channel, appId } =
+         *       await AgoraService.generateToken(session.id, currentUser.id)
+         *  3. Replace the placeholder below with:
+         *
+         *     import { RtcEngine, AgoraView, ClientRoleType, ChannelProfileType } from 'react-native-agora';
+         *
+         *     useEffect(() => {
+         *       const engine = AgoraRtcEngine.createAgoraRtcEngine();
+         *       engine.initialize({ appId, channelProfile: ChannelProfileType.ChannelProfileLiveBroadcasting });
+         *       engine.setClientRole(ClientRoleType.ClientRoleAudience);
+         *       engine.joinChannel(token, channel, uid, {});
+         *       return () => { engine.leaveChannel(); engine.release(); };
+         *     }, []);
+         *
+         *     <AgoraView style={{ flex: 1 }} canvas={{ uid: hostUid }} />
+         *
+         * See full docs: https://docs.agora.io/en/video-calling/get-started/get-started-sdk
+         * ───────────────────────────────────────────────────────────────────────────
+         */}
+
+        {/* Video placeholder — replace with <AgoraView> when SDK is wired up */}
         <View
           style={{
             position: 'absolute',
@@ -128,11 +153,7 @@ export default function LiveSessionScreen() {
               overflow: 'hidden',
             }}
           >
-            <Avatar
-              uri={session.host.avatar}
-              name={session.host.name}
-              size={120}
-            />
+            <Avatar uri={session.host.avatar} name={session.host.name} size={120} />
           </View>
           <Text style={[Typography.heading.xl, { color: Colors.text }]}>
             🍳 {session.host.name} is cooking
@@ -142,16 +163,21 @@ export default function LiveSessionScreen() {
           </Text>
           <View
             style={{
-              backgroundColor: Colors.saffron + '30',
+              backgroundColor: Colors.saffron + '20',
               borderRadius: Radius.xl,
               paddingHorizontal: 20,
               paddingVertical: 10,
               borderWidth: 1,
-              borderColor: Colors.saffron + '60',
+              borderColor: Colors.saffron + '40',
+              alignItems: 'center',
+              gap: 4,
             }}
           >
             <Text style={[Typography.body.md, { color: Colors.saffron }]}>
-              📡 Live video stream · Agora.io SDK
+              📡 Live video · Powered by Agora.io
+            </Text>
+            <Text style={[Typography.label.sm, { color: Colors.muted }]}>
+              Add EXPO_PUBLIC_AGORA_APP_ID to enable
             </Text>
           </View>
         </View>

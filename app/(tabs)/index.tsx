@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { BlurView } from 'expo-blur';
@@ -102,6 +103,7 @@ export default function HomeScreen() {
         {/* Weekly Challenge Banner */}
         <TouchableOpacity
           activeOpacity={0.9}
+          onPress={() => router.push('/challenge' as any)}
           style={{ marginHorizontal: Spacing.md, marginBottom: Spacing.lg, borderRadius: Radius.xl, overflow: 'hidden' }}
         >
           <LinearGradient
@@ -122,6 +124,7 @@ export default function HomeScreen() {
               <Text style={[Typography.body.sm, { color: 'rgba(255,255,255,0.8)' }]}>
                 {formatCount(WEEKLY_CHALLENGE.participants)} cooks participating
               </Text>
+              <Text style={[Typography.label.sm, { color: 'rgba(255,255,255,0.8)', marginTop: 4 }]}>Tap to enter challenge</Text>
             </View>
             <View
               style={{
@@ -200,11 +203,7 @@ export default function HomeScreen() {
             contentContainerStyle={{ paddingHorizontal: Spacing.md, gap: 12 }}
             renderItem={({ item }) => (
               <TouchableOpacity
-                style={{
-                  alignItems: 'center',
-                  width: 90,
-                  gap: 6,
-                }}
+                style={{ alignItems: 'center', width: 90, gap: 6 }}
               >
                 <View
                   style={{
@@ -214,18 +213,21 @@ export default function HomeScreen() {
                     overflow: 'hidden',
                     borderWidth: 2,
                     borderColor: Colors.saffron + '60',
+                    backgroundColor: Colors.surface,
                   }}
                 >
-                  <View
-                    style={{
-                      flex: 1,
-                      backgroundColor: Colors.surface,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Text style={{ fontSize: 30 }}>{item.country}</Text>
-                  </View>
+                  {item.image ? (
+                    <Image
+                      source={{ uri: item.image }}
+                      style={{ width: 72, height: 72 }}
+                      contentFit="cover"
+                      transition={300}
+                    />
+                  ) : (
+                    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+                      <Text style={{ fontSize: 30 }}>{item.country}</Text>
+                    </View>
+                  )}
                 </View>
                 <Text
                   style={[Typography.label.md, { color: Colors.text, textAlign: 'center' }]}

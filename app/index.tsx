@@ -13,7 +13,7 @@ export default function Index() {
       if (isAuthenticated && hasCompletedOnboarding) {
         router.replace('/(tabs)');
       } else if (isAuthenticated) {
-        router.replace('/(auth)/onboarding');
+        router.replace('/(auth)/onboarding' as any);
       } else {
         router.replace('/(auth)/welcome');
       }
