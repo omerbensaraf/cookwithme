@@ -15,6 +15,11 @@ export interface User {
   cuisines: string[];
   isVerified: boolean;
   badges: string[];
+  cookTags?: string[];
+  presentedCuisines?: string[];
+  spotlightSessionTopics?: string[];
+  spotlightRecipeNames?: string[];
+  isDiscoverableCook?: boolean;
 }
 
 export interface Ingredient {
@@ -163,3 +168,24 @@ export interface CuisineDish {
 export type SkillLevel = 'beginner' | 'intermediate' | 'advanced';
 export type SessionStatus = 'scheduled' | 'live' | 'ended';
 export type UserRole = 'learner' | 'host' | 'both';
+
+export interface CreateSessionInput {
+  title: string;
+  description: string;
+  dishName: string;
+  cultureOrigin: string;
+  cultureFlag: string;
+  cultureName: string;
+  skillLevel: 'beginner' | 'intermediate' | 'advanced';
+  language: string;
+  maxParticipants: number;
+  scheduledAt: Date;
+  durationMinutes: number;
+  ingredients: Ingredient[];
+  kitchenTools: string[];
+  coverImage?: string;
+  cuisineTags?: string[];
+  isFeatured?: boolean;
+  isTrending?: boolean;
+  weeklyChallenge?: boolean;
+}

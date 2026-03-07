@@ -37,6 +37,8 @@ export default function RootLayout() {
           options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
         />
         <Stack.Screen name="challenge/index" />
+        <Stack.Screen name="schedule/index" />
+        <Stack.Screen name="cook/register" />
         <Stack.Screen name="recipe/[id]" />
         <Stack.Screen name="cuisine/[code]" />
         <Stack.Screen name="cuisine/dish/[id]" />

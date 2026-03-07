@@ -6,14 +6,17 @@ import { useAppStore } from '../../src/store';
 
 function TabIcon({ emoji, label, focused }: { emoji: string; label: string; focused: boolean }) {
   return (
-    <View style={{ alignItems: 'center', gap: 2, paddingTop: 8 }}>
+    <View style={{ alignItems: 'center', gap: 2, paddingTop: 8, width: 62 }}>
       <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.45 }}>{emoji}</Text>
       <Text
+        numberOfLines={1}
         style={{
-          fontSize: 10,
+          fontSize: 9,
+          lineHeight: 11,
           fontFamily: 'DMSans_500Medium',
           color: focused ? Colors.saffron : Colors.muted,
-          letterSpacing: 0.2,
+          letterSpacing: 0,
+          textAlign: 'center',
         }}
       >
         {label}

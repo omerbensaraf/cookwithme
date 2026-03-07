@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -23,13 +23,37 @@ const { width } = Dimensions.get('window');
 
 export default function HomeScreen() {
   const router = useRouter();
-  const { sessions, currentUser, notifications } = useAppStore();
+  const { sessions, currentUser, notifications, followingIds } = useAppStore();
+  const [feedMode, setFeedMode] = useState<'all' | 'following'>('all');
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
-  const liveSessions = sessions.filter((s) => s.status === 'live');
-  const upcomingSessions = sessions.filter((s) => s.status === 'scheduled');
+  const discoverableCooks = useMemo(() => {
+    const map = new Map<string, typeof MOCK_HOSTS[number] | any>();
+    for (const host of MOCK_HOSTS) map.set(host.id, host);
+    for (const session of sessions) map.set(session.host.id, session.host);
+    if (currentUser && currentUser.isDiscoverableCook && currentUser.role !== 'learner') {
+      map.set(currentUser.id, currentUser);
+    }
+    return Array.from(map.values());
+  }, [sessions, currentUser]);
+
+  const baseLiveSessions = sessions.filter((s) => s.status === 'live');
+  const baseUpcomingSessions = sessions.filter((s) => s.status === 'scheduled');
+  const liveSessions =
+    feedMode === 'following'
+      ? baseLiveSessions.filter((s) => followingIds.has(s.hostId))
+      : baseLiveSessions;
+  const upcomingSessions =
+    feedMode === 'following'
+      ? baseUpcomingSessions.filter((s) => followingIds.has(s.hostId))
+      : baseUpcomingSessions;
   const featuredSessions = sessions.filter((s) => s.isFeatured);
   const replaySessions = sessions.filter((s) => s.status === 'ended');
+
+  const cooksForDiscover =
+    feedMode === 'following'
+      ? discoverableCooks.filter((cook) => followingIds.has(cook.id))
+      : discoverableCooks;
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.bg }}>
@@ -97,6 +121,39 @@ export default function HomeScreen() {
                 <Text style={{ color: '#fff', fontSize: 9, fontWeight: '700' }}>{unreadCount}</Text>
               </View>
             )}
+          </TouchableOpacity>
+        </View>
+
+        <View style={{ flexDirection: 'row', gap: 10, paddingHorizontal: Spacing.md, marginBottom: Spacing.md }}>
+          <TouchableOpacity
+            onPress={() => setFeedMode('all')}
+            style={{
+              flex: 1,
+              height: 38,
+              borderRadius: Radius.full,
+              backgroundColor: feedMode === 'all' ? Colors.saffron : Colors.surface,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderWidth: 1,
+              borderColor: feedMode === 'all' ? Colors.saffron : Colors.border,
+            }}
+          >
+            <Text style={[Typography.label.lg, { color: feedMode === 'all' ? '#0d0b08' : Colors.textDim }]}>All</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setFeedMode('following')}
+            style={{
+              flex: 1,
+              height: 38,
+              borderRadius: Radius.full,
+              backgroundColor: feedMode === 'following' ? Colors.saffron : Colors.surface,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderWidth: 1,
+              borderColor: feedMode === 'following' ? Colors.saffron : Colors.border,
+            }}
+          >
+            <Text style={[Typography.label.lg, { color: feedMode === 'following' ? '#0d0b08' : Colors.textDim }]}>Following</Text>
           </TouchableOpacity>
         </View>
 
@@ -286,7 +343,7 @@ export default function HomeScreen() {
             </Text>
           </View>
           <FlatList
-            data={MOCK_HOSTS}
+            data={cooksForDiscover}
             horizontal
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ paddingHorizontal: Spacing.md, gap: 12 }}
@@ -326,6 +383,24 @@ export default function HomeScreen() {
             )}
             keyExtractor={(item) => item.id}
           />
+
+          {currentUser && !currentUser.isDiscoverableCook && (
+            <TouchableOpacity
+              onPress={() => router.push('/cook/register' as any)}
+              style={{
+                marginHorizontal: Spacing.md,
+                marginTop: Spacing.md,
+                backgroundColor: Colors.surface,
+                borderWidth: 1,
+                borderColor: Colors.border,
+                borderRadius: Radius.lg,
+                padding: Spacing.md,
+              }}
+            >
+              <Text style={[Typography.heading.md, { color: Colors.text }]}>Want to be discovered as a cook?</Text>
+              <Text style={[Typography.body.sm, { color: Colors.textDim, marginTop: 2 }]}>Create your cook profile with tags, cuisines, and showcase recipes.</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Explore Countries */}

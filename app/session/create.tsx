@@ -15,6 +15,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Spacing, Typography, Radius } from '../../src/constants/theme';
 import { Button } from '../../src/components/ui/Button';
 import { COUNTRIES } from '../../src/constants/mockData';
+import { useAppStore } from '../../src/store';
 
 const SKILL_LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 const SESSION_TYPES = [
@@ -26,6 +27,7 @@ const SESSION_TYPES = [
 export default function CreateSessionScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { createSessionAsCurrentUser } = useAppStore();
   const [step, setStep] = useState(1);
   const totalSteps = 4;
 
@@ -47,12 +49,58 @@ export default function CreateSessionScreen() {
   const update = (field: string, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
-  const handleSubmit = () => {
-    Alert.alert(
-      '🎉 Session Created!',
-      `"${form.title}" has been scheduled. Your community will be notified!`,
-      [{ text: 'View Dashboard', onPress: () => router.replace('/(tabs)') }]
-    );
+  const handleSubmit = async () => {
+    if (!form.title.trim() || !form.dishName.trim() || !form.description.trim()) {
+      Alert.alert('Missing info', 'Please fill title, dish name, and description.');
+      return;
+    }
+
+    if (!form.country || !form.scheduledDate.trim() || !form.scheduledTime.trim()) {
+      Alert.alert('Missing schedule', 'Please choose a country and set date/time.');
+      return;
+    }
+
+    const country = COUNTRIES.find((c) => c.code === form.country);
+    if (!country) {
+      Alert.alert('Invalid country', 'Please select a valid country.');
+      return;
+    }
+
+    const scheduledAt = new Date(`${form.scheduledDate} ${form.scheduledTime}`);
+    if (Number.isNaN(scheduledAt.getTime())) {
+      Alert.alert('Invalid date/time', 'Please use a valid date and time format.');
+      return;
+    }
+
+    const result = await createSessionAsCurrentUser({
+      title: form.title.trim(),
+      description: form.description.trim(),
+      dishName: form.dishName.trim(),
+      cultureOrigin: country.code,
+      cultureFlag: country.flag,
+      cultureName: `${country.name}, ${country.cuisine}`,
+      skillLevel: form.skillLevel.toLowerCase() as 'beginner' | 'intermediate' | 'advanced',
+      language: form.language.trim() || 'English',
+      maxParticipants: Math.max(1, Number(form.maxParticipants) || 30),
+      scheduledAt,
+      durationMinutes: Math.max(30, Number(form.durationMinutes) || 60),
+      ingredients: form.ingredients
+        .map((ing) => ing.trim())
+        .filter(Boolean)
+        .map((ing) => ({ name: ing, amount: 'as needed' })),
+      kitchenTools: ['Knife', 'Cutting board', 'Cooking pan'],
+      cuisineTags: [country.cuisine, form.sessionType || form.skillLevel],
+    });
+
+    if (!result.ok) {
+      Alert.alert('Could not create session', result.message);
+      return;
+    }
+
+    Alert.alert('🎉 Session Created!', `${result.message}\n\nYour event is now visible in schedule and discover flow.`, [
+      { text: 'View Session', onPress: () => result.sessionId && router.replace(`/session/${result.sessionId}` as any) },
+      { text: 'Back to Home', onPress: () => router.replace('/(tabs)' as any) },
+    ]);
   };
 
   const inputStyle = {

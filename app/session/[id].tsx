@@ -24,7 +24,16 @@ export default function SessionDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { sessions, savedSessionIds, toggleSaveSession, followingIds, toggleFollow } = useAppStore();
+  const {
+    sessions,
+    savedSessionIds,
+    toggleSaveSession,
+    followingIds,
+    toggleFollow,
+    currentUser,
+    registeredSessionIds,
+    registerForSession,
+  } = useAppStore();
 
   const session = sessions.find((s) => s.id === id);
   const [tab, setTab] = useState<'overview' | 'ingredients' | 'tools'>('overview');
@@ -41,19 +50,41 @@ export default function SessionDetailScreen() {
   }
 
   const isSaved = savedSessionIds.has(session.id);
+  const isRegistered = registeredSessionIds.has(session.id);
   const isFollowing = followingIds.has(session.hostId);
   const fillPct = Math.min((session.currentParticipants / session.maxParticipants) * 100, 100);
   const spotsLeft = session.maxParticipants - session.currentParticipants;
 
-  const handleJoin = () => {
+  const handleJoin = async () => {
     if (session.status === 'live') {
       router.push(`/session/live?id=${session.id}` as any);
-    } else {
+    } else if (session.status === 'scheduled') {
+      if (!currentUser) {
+        Alert.alert('Sign In Required', 'Please sign in to register for this session.');
+        return;
+      }
+
+      if (isRegistered) {
+        Alert.alert('Already Registered', 'This session is already in your schedule.', [
+          { text: 'View Schedule', onPress: () => router.push('/schedule' as any) },
+          { text: 'Close', style: 'cancel' },
+        ]);
+        return;
+      }
+
+      const result = await registerForSession(session.id);
+      if (!result.ok) {
+        Alert.alert('Registration Failed', result.message);
+        return;
+      }
+
       Alert.alert(
         'Session Registered',
-        `You're registered for "${session.title}". You'll receive a reminder before it starts.`,
-        [{ text: 'Great!', style: 'default' }]
+        `${result.message}\n\n"${session.title}" is now in your timeline schedule.`,
+        [{ text: 'View Schedule', onPress: () => router.push('/schedule' as any) }, { text: 'Done' }]
       );
+    } else {
+      Alert.alert('Replay', 'This session has ended. Open replay from your library.');
     }
   };
 
@@ -439,13 +470,15 @@ export default function SessionDetailScreen() {
               ? '🔴 Join Live Session'
               : session.status === 'ended'
               ? '▶️ Watch Replay'
+              : isRegistered
+              ? '✅ Registered · View In Schedule'
               : spotsLeft === 0
               ? 'Session Full'
               : 'Register for Session'
           }
           onPress={handleJoin}
           size="lg"
-          disabled={spotsLeft === 0 && session.status === 'scheduled'}
+          disabled={spotsLeft === 0 && session.status === 'scheduled' && !isRegistered}
         />
       </View>
     </View>

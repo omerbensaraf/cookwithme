@@ -19,7 +19,7 @@ const { width } = Dimensions.get('window');
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { currentUser, sessions, notifications, followingIds, signOut } = useAppStore();
+  const { currentUser, sessions, notifications, followingIds, registeredSessionIds, signOut } = useAppStore();
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
   const handleSignOut = () => {
@@ -32,6 +32,10 @@ export default function ProfileScreen() {
   const myHostedSessions = sessions.filter(
     (s) => s.hostId === currentUser.id || currentUser.id === 'current-user'
   ).slice(0, 2);
+
+  const upcomingRegisteredCount = sessions.filter(
+    (s) => registeredSessionIds.has(s.id) && s.status === 'scheduled'
+  ).length;
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.bg }}>
@@ -179,23 +183,25 @@ export default function ProfileScreen() {
                 Edit Profile
               </Text>
             </TouchableOpacity>
-            {currentUser.role !== 'learner' && (
-              <TouchableOpacity
-                onPress={() => router.push('/session/create' as any)}
-                style={{
-                  flex: 1,
-                  height: 44,
-                  borderRadius: Radius.lg,
-                  backgroundColor: Colors.saffron,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Text style={[Typography.heading.md, { color: '#0d0b08' }]}>
-                  + Host Session
-                </Text>
-              </TouchableOpacity>
-            )}
+            <TouchableOpacity
+              onPress={() =>
+                currentUser.role === 'learner' || !currentUser.isDiscoverableCook
+                  ? router.push('/cook/register' as any)
+                  : router.push('/session/create' as any)
+              }
+              style={{
+                flex: 1,
+                height: 44,
+                borderRadius: Radius.lg,
+                backgroundColor: Colors.saffron,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Text style={[Typography.heading.md, { color: '#0d0b08' }]}> 
+                {currentUser.role === 'learner' || !currentUser.isDiscoverableCook ? 'Become a Cook' : '+ Host Session'}
+              </Text>
+            </TouchableOpacity>
           </View>
         </LinearGradient>
 
@@ -236,12 +242,47 @@ export default function ProfileScreen() {
 
         {/* Notifications */}
         <TouchableOpacity
+          onPress={() => router.push('/schedule' as any)}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginHorizontal: Spacing.md,
+            marginBottom: Spacing.md,
+            backgroundColor: Colors.surface,
+            borderRadius: Radius.xl,
+            padding: Spacing.md,
+            gap: 12,
+          }}
+        >
+          <View
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 22,
+              backgroundColor: Colors.herb + '22',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Text style={{ fontSize: 22 }}>🗓️</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[Typography.heading.md, { color: Colors.text }]}>My Schedule</Text>
+            <Text style={[Typography.body.sm, { color: Colors.textDim }]}>
+              {upcomingRegisteredCount} upcoming registered event{upcomingRegisteredCount === 1 ? '' : 's'}
+            </Text>
+          </View>
+          <Text style={{ color: Colors.muted }}>›</Text>
+        </TouchableOpacity>
+
+        {/* Notifications */}
+        <TouchableOpacity
           onPress={() => router.push('/notifications' as any)}
           style={{
             flexDirection: 'row',
             alignItems: 'center',
             marginHorizontal: Spacing.md,
-            marginBottom: Spacing.xl,
+            marginBottom: Spacing.md,
             backgroundColor: Colors.surface,
             borderRadius: Radius.xl,
             padding: Spacing.md,

@@ -77,6 +77,26 @@ export const SessionsAPI = {
     return true;
   },
 
+  async unregisterParticipant(sessionId: string, userId: string): Promise<boolean> {
+    if (!supabase) return false;
+    const { error } = await supabase
+      .from('session_participants')
+      .delete()
+      .match({ session_id: sessionId, user_id: userId });
+    if (error) { console.warn('[SessionsAPI.unregisterParticipant]', error.message); return false; }
+    return true;
+  },
+
+  async getRegisteredSessionIds(userId: string): Promise<string[] | null> {
+    if (!supabase) return null;
+    const { data, error } = await supabase
+      .from('session_participants')
+      .select('session_id')
+      .eq('user_id', userId);
+    if (error) { console.warn('[SessionsAPI.getRegisteredSessionIds]', error.message); return null; }
+    return data.map((row: { session_id: string }) => row.session_id);
+  },
+
   async updateStatus(
     sessionId: string,
     status: Session['status']

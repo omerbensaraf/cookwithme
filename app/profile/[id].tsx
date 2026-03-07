@@ -25,9 +25,16 @@ export default function PublicProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { sessions, followingIds, toggleFollow } = useAppStore();
+  const { sessions, followingIds, toggleFollow, currentUser } = useAppStore();
 
-  const user = MOCK_HOSTS.find((h) => h.id === id);
+  const dynamicCooksMap = new Map<string, any>();
+  MOCK_HOSTS.forEach((host) => dynamicCooksMap.set(host.id, host));
+  sessions.forEach((session) => dynamicCooksMap.set(session.host.id, session.host));
+  if (currentUser && currentUser.isDiscoverableCook && currentUser.role !== 'learner') {
+    dynamicCooksMap.set(currentUser.id, currentUser);
+  }
+
+  const user = Array.from(dynamicCooksMap.values()).find((h) => h.id === id);
   if (!user) {
     return (
       <View style={{ flex: 1, backgroundColor: Colors.bg, alignItems: 'center', justifyContent: 'center' }}>
@@ -107,15 +114,23 @@ export default function PublicProfileScreen() {
 
             {/* Cuisines */}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: Spacing.md }}>
-              {user.cuisines.map((c) => (
+              {(user.presentedCuisines || user.cuisines).map((c: string) => (
                 <Badge key={c} label={c} variant="tag" />
               ))}
             </View>
 
+            {user.cookTags && user.cookTags.length > 0 && (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: Spacing.md }}>
+                {user.cookTags.map((tag: string) => (
+                  <Badge key={tag} label={tag} variant="challenge" />
+                ))}
+              </View>
+            )}
+
             {/* Badges */}
             {user.badges.length > 0 && (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: Spacing.md }}>
-                {user.badges.map((b) => (
+                {user.badges.map((b: string) => (
                   <Badge key={b} label={b} variant="verified" />
                 ))}
               </View>
@@ -212,13 +227,35 @@ export default function PublicProfileScreen() {
           </View>
         )}
 
+        {user.spotlightRecipeNames && user.spotlightRecipeNames.length > 0 && (
+          <View style={{ paddingHorizontal: Spacing.md, marginTop: Spacing.md }}>
+            <Text style={[Typography.heading.xl, { color: Colors.text, marginBottom: 12 }]}>Featured Recipes</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {user.spotlightRecipeNames.map((recipe: string) => (
+                <Badge key={recipe} label={recipe} variant="tag" />
+              ))}
+            </View>
+          </View>
+        )}
+
+        {user.spotlightSessionTopics && user.spotlightSessionTopics.length > 0 && (
+          <View style={{ paddingHorizontal: Spacing.md, marginTop: Spacing.md }}>
+            <Text style={[Typography.heading.xl, { color: Colors.text, marginBottom: 12 }]}>Session Topics</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {user.spotlightSessionTopics.map((topic: string) => (
+                <Badge key={topic} label={topic} variant="scheduled" />
+              ))}
+            </View>
+          </View>
+        )}
+
         {/* Languages */}
         <View style={{ paddingHorizontal: Spacing.md, marginTop: Spacing.md }}>
           <Text style={[Typography.heading.xl, { color: Colors.text, marginBottom: 12 }]}>
             Teaches in
           </Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {user.languages.map((lang) => (
+            {user.languages.map((lang: string) => (
               <View
                 key={lang}
                 style={{

@@ -15,6 +15,33 @@ export const COUNTRIES: CountryInfo[] = [
   { code: 'VN', name: 'Vietnam', flag: '🇻🇳', cuisine: 'Vietnamese' },
 ];
 
+export const COOK_PROFILE_TAGS = [
+  'Street Food',
+  'Family Recipes',
+  'Date Night',
+  'Holiday Specials',
+  'Quick Meals',
+  'Budget Friendly',
+  'Comfort Food',
+  'Fine Dining',
+  'Meal Prep',
+  'Healthy',
+  'High Protein',
+  'Vegetarian',
+  'Vegan',
+  'Gluten Free',
+  'Seafood Expert',
+  'Pasta Master',
+  'Baking Lover',
+  'Spicy Food',
+  'Fusion Cuisine',
+  'Traditional',
+  'Beginner Friendly',
+  'Kids Friendly',
+  'Party Plating',
+  'Farm To Table',
+];
+
 export const MOCK_HOSTS: User[] = [
   {
     id: 'host-1',
